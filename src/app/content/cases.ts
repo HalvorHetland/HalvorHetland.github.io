@@ -9,6 +9,7 @@ import guidacleForslag from "../../assets/guidacle-spiller-forslag.webp";
 import tabellNy from "../../assets/consultant-tabell-ny.webp";
 import tabellGammel from "../../assets/consultant-tabell-gammel.webp";
 import dhis2 from "../../assets/dhis2-skoleinspeksjon.webp";
+import dhis2Skisser from "../../assets/dhis2-papirskisser.webp";
 import bachelorReport from "../../assets/Sluttrapport_Gruppe20.pdf";
 
 export type Img = {
@@ -379,7 +380,7 @@ export const cases: CaseStudy[] = [
     title: "Skoleinspeksjon på DHIS2",
     cardText:
       "App for skoleinspektører bygget på helse- og utdanningsplattformen DHIS2. Gruppeprosjekt i masteremnet IN5320, karakter A i emnet.",
-    cardRole: todo("FYLL INN", "Din rolle i gruppa."),
+    cardRole: "Jobbet på tvers av hele appen, fra skjema og planlegger til analyse og DHIS2-data.",
     links: [],
     hero: {
       kind: "figure",
@@ -405,19 +406,16 @@ export const cases: CaseStudy[] = [
       {
         heading: "Min rolle",
         blocks: [
-          todo(
-            "FYLL INN",
-            "Din rolle i gruppa, og hvilket semester dette var.",
-            "Prosjektmappen din ligger under «Høst 2025» i OneDrive.",
+          p(
+            "Vi var fem på gruppa, høsten 2025. Jeg jobbet på tvers av hele appen: inspeksjonsskjemaet, besøksplanleggeren, analysedashbordet og koblingen mot DHIS2.",
           ),
         ],
       },
       {
         heading: "Problemet",
         blocks: [
-          todo(
-            "FYLL INN",
-            "Briefen har ingen tekst for Problemet i dette caset, men alle casene skal ha samme overskrifter. Skriv to eller tre setninger, eller si fra om overskriften skal fjernes her.",
+          p(
+            "Skoleinspektørene i Edutopia brukte papirskjemaer. Hver inspektør registrerte data på sin egen måte, en rapport kunne ta opptil tre måneder, nye inspeksjoner bygde ikke på de forrige, og rektorene fikk lite eller ingen tilbakemelding. Mange inspektører sluttet, og det var lite tid til hvert besøk.",
           ),
         ],
       },
@@ -436,13 +434,21 @@ export const cases: CaseStudy[] = [
             "sammendrag, etterlevelse av standarder, utvikling over tid og sammenligning mellom skoler.",
             "Analyse:",
           ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: dhis2Skisser,
+                alt: "Tre papirskisser fra gruppearbeidet. Den første viser flyten i planleggeren fra skoleliste til kalender. Den andre viser skjemaflyten med skjermer for skole, fasiliteter og klasserom. Den tredje viser et kart med skoler som nåler og fargekoder i rødt, gult og grønt.",
+                width: 1538,
+                height: 670,
+              },
+            ],
+            caption:
+              "Papirskisser fra starten av prosjektet: flyten i planleggeren, skjemaflyten og et kart med fargekoder for skolene.",
+          },
           p(
-            "Vi valgte bevisst tabell i stedet for kart, fordi inspektørene trengte å sammenligne skoler raskt.",
-          ),
-          todo(
-            "BEKREFT",
-            "At Edutopia er et tenkt land fra emnet, og at begrunnelsen for tabell i stedet for kart stemmer. README sier bare at det var et designvalg.",
-            "README-en i prosjektet sier «Map visualization not implemented (only table view; Design Choice)».",
+            "Vi skisserte først et kart med fargekoder for skolene, men valgte bevisst en sorterbar tabell. Den gjør det lett å sammenligne poeng, besøksdatoer og status, og den laster raskt på enkle enheter med ustabilt nett.",
           ),
           todo("FYLL INN", "Skjermbilder av de fire stegene."),
         ],
@@ -450,9 +456,11 @@ export const cases: CaseStudy[] = [
       {
         heading: "Hva jeg lærte",
         blocks: [
-          todo(
-            "FYLL INN",
-            "En eller to setninger. For eksempel om å designe innenfor rammene til en stor plattform.",
+          p(
+            "Å designe innenfor en stor plattform betyr å bruke det plattformen allerede kan. I ettertid ville vi flyttet mer av valideringen inn i programreglene i DHIS2 i stedet for å skrive den selv i React. Det hadde gjort appen enklere å vedlikeholde.",
+          ),
+          p(
+            "Plattformen formet designet mer enn jeg trodde. Hierarkiet av skoler og distrikter i DHIS2 bestemte hvordan planleggeren ble bygget, og UI-biblioteket ga et enhetlig uttrykk, men ga mindre frihet.",
           ),
         ],
       },
