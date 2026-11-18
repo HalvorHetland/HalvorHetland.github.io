@@ -665,7 +665,6 @@ export const cases: CaseStudy[] = [
 export const otherProjects = [
   {
     title: "School Dashboard",
-    // Oversatt fra den engelske teksten på dagens side. Se todo under.
     text: "En dashbordapp der skoler kan følge med på resultater og oppmøte.",
     href: "https://github.com/HalvorHetland/SchoolDashboardApp",
   },
@@ -676,10 +675,6 @@ export const otherProjects = [
   },
 ];
 
-export const otherProjectsTodo = todo(
-  "BEKREFT",
-  "Briefen ga ingen norsk setning for disse to. Setningene er oversatt fra den engelske teksten på dagens side. Stemmer de?",
-);
 
 export function caseUrl(slug: string) {
   return `/prosjekter/${slug}/`;

@@ -1,6 +1,4 @@
 import { Section } from "./Section";
-import { TodoBox } from "./Todo";
-import { todo } from "../content/cases";
 
 const groups = [
   {
@@ -24,12 +22,9 @@ const groups = [
   },
 ];
 
-const skillsTodo = todo("BEKREFT", "Halvor, stryk det du ikke kan stå for i et intervju.");
-
 export function Skills() {
   return (
     <Section id="ferdigheter" title="Ferdigheter" tone="surface">
-      <TodoBox item={skillsTodo} />
       <div className="grid gap-8 md:grid-cols-3">
         {groups.map((g) => (
           <div key={g.title}>

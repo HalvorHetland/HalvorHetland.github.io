@@ -1,7 +1,7 @@
 import { ArrowRight, Github } from "lucide-react";
 import { Section } from "./Section";
 import { TodoBox } from "./Todo";
-import { caseUrl, cases, otherProjects, otherProjectsTodo, type CaseStudy } from "../content/cases";
+import { caseUrl, cases, otherProjects, type CaseStudy } from "../content/cases";
 
 function Role({ role }: { role: CaseStudy["cardRole"] }) {
   if (typeof role === "string") {
@@ -94,7 +94,6 @@ export function Projects() {
           </li>
         ))}
       </ul>
-      <TodoBox item={otherProjectsTodo} />
     </Section>
   );
 }
