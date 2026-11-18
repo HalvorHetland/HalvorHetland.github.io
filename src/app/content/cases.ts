@@ -7,6 +7,9 @@ import guidacleHjem from "../../assets/guidacle-hjem.webp";
 import guidacleWalk from "../../assets/guidacle-walk.webp";
 import guidacleForslag from "../../assets/guidacle-spiller-forslag.webp";
 import tabellNy from "../../assets/consultant-tabell-ny.webp";
+import masterStand from "../../assets/master-stand.webp";
+import masterToSvar from "../../assets/master-to-svar.webp";
+import masterStorskjerm from "../../assets/master-storskjerm.webp";
 import sbvLyser from "../../assets/sbv-dukken-lyser.webp";
 import sbvTraader from "../../assets/sbv-dukken-traader.webp";
 import tabellGammel from "../../assets/consultant-tabell-gammel.webp";
@@ -214,10 +217,18 @@ export const cases: CaseStudy[] = [
       "Hva koster det når en KI leser en nettside? Masteroppgave ved UiO med et eksperiment og en stand der besøkende testet det selv.",
     cardRole: "Dette er mitt eget forskningsprosjekt.",
     links: [],
-    hero: todo(
-      "FYLL INN",
-      "Toppbilde for caset, for eksempel fra standen på Sundvollen.",
-    ),
+    hero: {
+      kind: "figure",
+      images: [
+        {
+          src: masterStand,
+          alt: "Standen på Sundvollen. Et stort lerret viser spørsmålet «Hvor lenge må du sveive?» med tall fra standen. Foran står et bord med en grønn sveiv koblet til ledninger og en Arduino.",
+          width: 900,
+          height: 794,
+        },
+      ],
+      caption: "Standen «Agent-avgiften» på Sundvollen, med storskjermen og sveiva foran.",
+    },
     sections: [
       {
         heading: "Kort fortalt",
@@ -225,7 +236,7 @@ export const cases: CaseStudy[] = [
           p(
             "Stadig flere bruker KI-assistenter til å finne svar på nettsider. For å svare må modellen lese siden, og alt den leser koster regnekraft og energi. Masteroppgaven min undersøker hvordan designvalg på offentlige tjenestesider påvirker hvor mye en KI-modell må lese, og om svarene blir like gode. Oppgaven leveres i mai 2027.",
           ),
-          todo("FYLL INN", "Arbeidstittel på oppgaven, hvis du vil ha den med."),
+          p("Arbeidstittelen er «Designing What the Machine Reads»."),
         ],
       },
       {
@@ -240,11 +251,7 @@ export const cases: CaseStudy[] = [
         heading: "Problemet",
         blocks: [
           p(
-            "Nettsider er laget for mennesker. En forside kan være mange ganger større for en maskin enn teksten et menneske faktisk ser. I et utvalg på 31 norske tjenestesider var medianen for den ferdig lastede siden rundt 103 000 tokens, mens den synlige teksten var rundt 1 200.",
-          ),
-          todo(
-            "BEKREFT",
-            "At tallene fra pilotstudien kan publiseres før oppgaven er levert. Avklar med veileder.",
+            "Nettsider er laget for mennesker. En forside kan være mange ganger større for en maskin enn teksten et menneske faktisk ser.",
           ),
         ],
       },
@@ -255,18 +262,46 @@ export const cases: CaseStudy[] = [
             "For å vise problemet for folk som ikke jobber med KI, laget jeg en stand der besøkende brukte sin egen telefon. De valgte en av tre offentlige forsider (Oslo kommune, Posten eller Ruter) og en av ti oppgaver. Det samme spørsmålet ble sendt til en KI-modell to ganger: en gang med hele siden, og en gang med bare hovedinnholdet. Begge svarene ble vist ved siden av hverandre, sammen med hva de kostet. På 65 minutter kom det inn 50 spørsmål.",
             "Stand på Sundvollen, september 2026.",
           ),
-          todo("FYLL INN", "Hvilket arrangement var dette, og hvem var de besøkende?"),
+          p(
+            "Standen het «Agent-avgiften» og sto på et studentseminar på Sundvollen 10. september 2026. De besøkende var studenter, og få av dem visste hva tokens er.",
+          ),
+          p(
+            "Ved siden av telefonene sto en sveiv. Tavla viste hvor lenge man måtte sveive for å lage strømmen til ett spørsmål, rundt to måneder, og for hele dagen, rundt sju år. Tallene var ærlige og ment som en aha-opplevelse. En deltaker spurte i stedet «hva er vitsen med å sveive når det vil ta så lang tid?». Den ærlige størrelsen ble lest som et argument for å la være.",
+            "Sveiva.",
+          ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: masterStorskjerm,
+                alt: "Storskjermen «Hva koster det å spørre?». Den viser hvor mange tokens AI-en har lest i løpet av dagen mot tokens i selve teksten på sidene, de siste innsendte spørsmålene med side og forskjell, og hvor mye strøm og kjølevann lesingen og svarene har brukt.",
+                width: 1400,
+                height: 788,
+              },
+            ],
+            caption:
+              "Storskjermen oppdaterte seg hver gang noen sendte inn et spørsmål fra telefonen.",
+          },
           p(
             "Å lese hele siden kostet omtrent 45 ganger mer enn å lese utdraget. Men det billige svaret var ikke like godt. I 30 av 50 tilfeller ga hele siden noe utdraget manglet, og ingen av svarene fra utdraget inneholdt en lenke, mot 29 av 50 for hele siden. Å fjerne innhold for maskinen er altså ikke gratis.",
             "Det jeg fant.",
           ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: masterToSvar,
+                alt: "To skjermbilder fra telefonen, med overskriften «To svar, to helt ulike regninger». Hvert viser svaret etter å ha lest hele siden og svaret etter å ha lest bare teksten, og hvor mange tokens hver variant kostet. Til venstre måtte AI-en lese 62 ganger mer enn selve teksten, til høyre 304 ganger mer.",
+                width: 900,
+                height: 1337,
+              },
+            ],
+            caption:
+              "Steg 2 på telefonen: de to svarene side om side, med hvor mye AI-en måtte lese for hvert av dem.",
+          },
           p(
             "Funnene ble grunnlaget for et eksperiment. Jeg tar eksisterende offentlige nettsider og lager versjoner som følger fire designpraksiser: semantisk HTML, tekstalternativer etter WCAG, retningslinjer for bærekraftig webdesign og minimalt innhold. Deretter måler jeg hvor mye modellen må lese, hvor mye energi det bruker, og om svarene holder samme kvalitet.",
             "Hovedstudien.",
-          ),
-          todo(
-            "FYLL INN",
-            "Bilder fra standen. Skjermbilder av de to svarene side om side fungerer godt.",
           ),
         ],
       },
