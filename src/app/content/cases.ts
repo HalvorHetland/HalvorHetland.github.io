@@ -12,6 +12,10 @@ import masterToSvar from "../../assets/master-to-svar.webp";
 import masterStorskjerm from "../../assets/master-storskjerm.webp";
 import sbvLyser from "../../assets/sbv-dukken-lyser.webp";
 import sbvTraader from "../../assets/sbv-dukken-traader.webp";
+import sbvPostit from "../../assets/sbv-postit.webp";
+import sbvVerksted from "../../assets/sbv-verksted.webp";
+import sbvUtstilling from "../../assets/sbv-utstilling.webp";
+import sbvElektronikk from "../../assets/sbv-elektronikk.webp";
 import tabellGammel from "../../assets/consultant-tabell-gammel.webp";
 import dhis2 from "../../assets/dhis2-skoleinspeksjon.webp";
 import dhis2Skisser from "../../assets/dhis2-papirskisser.webp";
@@ -366,6 +370,24 @@ export const cases: CaseStudy[] = [
             "Vi startet med post-it-lapper og raske skisser. På lappene står ideer som resonans, solstorm, ringvirkninger og puls-storm. Det som gikk igjen, var at noe skulle reagere på menneskene rundt seg og vokse eller dø ut med dem.",
             "Ideer.",
           ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: sbvPostit,
+                alt: "Gule post-it-lapper på et bord med ideer som «Ripple effect», «Resonans», «Trender (g)jentagelse», «Puls-storm (tornado-storm)» og «Solstorm», og en skisse av en figur under en sol.",
+                width: 900,
+                height: 785,
+              },
+              {
+                src: sbvVerksted,
+                alt: "Utstillingsdukken i verkstedet, med grått hode og armer pakket i svart plast, drapert i hvitt stoff. Rundt ligger verktøy, ledninger og en treplate dukken står på.",
+                width: 900,
+                height: 1079,
+              },
+            ],
+            caption: "Fra post-it-lappene til verkstedet, der utstillingsdukken fikk stoff og en base å stå på.",
+          },
           p(
             "Et program på en datamaskin lytter på lyden i rommet. Omtrent hvert andre sekund sjekker det om det har vært lyd over en terskel. Med lyd går dukken ett trinn opp, uten lyd ett trinn ned, på en skala fra 1 til 5. En Arduino styrer en trinnmotor i basen som løfter dukken i tynne tråder. En annen Arduino styrer 300 lysdioder som pulserer raskere og sterkere jo høyere dukken kommer. Med noen sekunders mellomrom spiller dukken en lyd som ber om å bli snakket til.",
             "Slik virker den.",
@@ -374,13 +396,19 @@ export const cases: CaseStudy[] = [
             kind: "figure",
             images: [
               {
+                src: sbvElektronikk,
+                alt: "Dukken uten det hvite stoffet over seg, pakket i svart plast og opplyst fra under av en lysstripe. Ved siden av ligger Arduino-kort og ledninger, en bærbar datamaskin og en mikrofon med rødt lys.",
+                width: 900,
+                height: 1144,
+              },
+              {
                 src: sbvTraader,
-                alt: "Dukken under hvitt stoff, hengt opp i tynne tråder fra taket og plassert på svart stoff. Hodet henger ned mot brystet.",
+                alt: "Dukken under hvitt stoff, hengt opp i tynne tråder og plassert på svart stoff. Hodet henger ned mot brystet.",
                 width: 900,
                 height: 1080,
               },
             ],
-            caption: "Trådene fra motoren i basen løfter dukken ett trinn for hver gang det er lyd i rommet.",
+            caption: "Oppsettet under testing, med lysstripen, Arduino-kortene og mikrofonen, og dukken i trådene som motoren løfter ett trinn for hver gang det er lyd.",
           },
           p(
             "Vi kunne også ta livet av dukken med en knapp. Da slukker lyset, stemmene i rommet kommer tilbake som ekko, og dukken synker sakte sammen.",
@@ -390,10 +418,18 @@ export const cases: CaseStudy[] = [
             "Rommet var mørkt, med en dyster bakgrunnslyd. Mange av de besøkende ble litt skremt, særlig når dukken plutselig rykket opp fordi noen sa noe. Det ga en spenning vi ikke hadde planlagt: blir du stille av skrekk, synker dukken sammen igjen.",
             "Utstillingen.",
           ),
-          todo(
-            "FYLL INN",
-            "Flere bilder fra prosessen: post-it-lappene, verkstedet med utstillingsdukken og oppsettet med elektronikken. De ligger ikke på disk ennå. Lagre dem i en mappe i Nedlastinger som heter sustained-by-voices.",
-          ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: sbvUtstilling,
+                alt: "Utstillingen i et mørkt rom. Dukken lyser hvitt i midten, med hodet løftet, mens de besøkende står rundt som mørke silhuetter.",
+                width: 900,
+                height: 637,
+              },
+            ],
+            caption: "Besøkende rundt dukken under utstillingen.",
+          },
         ],
       },
       {

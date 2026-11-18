@@ -12,7 +12,15 @@ export function Figure({
   const phones = images.every((i) => i.phone);
   return (
     <figure className="my-8">
-      <div className={phones ? "flex flex-wrap justify-center gap-4 sm:gap-6" : "space-y-4"}>
+      <div
+        className={
+          phones
+            ? "flex flex-wrap justify-center gap-4 sm:gap-6"
+            : images.length > 1
+              ? "grid items-start gap-4 sm:grid-cols-2"
+              : "space-y-4"
+        }
+      >
         {images.map((img) => (
           <img
             key={img.src}
