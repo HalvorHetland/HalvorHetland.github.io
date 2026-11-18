@@ -1,128 +1,99 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 import { ThemeToggle } from "./ThemeToggle";
 import { useTheme } from "../hooks/useTheme";
 
 const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
-  { name: "Education", href: "#education" },
-  { name: "Skills", href: "#interests" },
+  { name: "Hjem", id: "hjem" },
+  { name: "Om meg", id: "om-meg" },
+  { name: "Prosjekter", id: "prosjekter" },
+  { name: "Erfaring", id: "erfaring" },
+  { name: "Utdanning", id: "utdanning" },
+  { name: "Kontakt", id: "kontakt" },
 ];
 
-export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+/** onHome: på forsiden peker lenkene til seksjoner på samme side. */
+export function Navigation({ onHome }: { onHome: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const href = (id: string) => {
+    if (id === "hjem") return onHome ? "#hjem" : "/";
+    return onHome ? `#${id}` : `/#${id}`;
   };
 
+  const linkClass =
+    "rounded-md px-3 py-2 text-[0.95rem] font-medium text-ink hover:bg-line/60 hover:text-brand";
+
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-lg"
-          : "bg-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${
+        scrolled || open ? "border-line bg-paper/95 backdrop-blur" : "border-transparent bg-paper"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <motion.a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("#home");
-            }}
-            className="text-xl font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            HalvorHetland.no
-          </motion.a>
+      <nav aria-label="Hovedmeny" className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+        <a href={onHome ? "#hjem" : "/"} className="rounded-md text-lg font-semibold tracking-tight text-ink">
+          Halvor Hetland
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+        <div className="hidden items-center gap-1 md:flex">
+          <ul className="flex items-center gap-1">
             {navItems.map((item) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.href);
-                }}
-                className="px-4 py-2 rounded-lg text-sm font-medium transition-colors text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-white/60 dark:hover:bg-gray-800/50"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {item.name}
-              </motion.a>
-            ))}
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
-          </div>
-
-          {/* Mobile: Theme toggle + Menu button */}
-          <div className="md:hidden flex items-center gap-1">
-            <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            <button
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-700 dark:text-gray-300"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg border-t border-gray-200 dark:border-gray-700"
-          >
-            <div className="px-4 py-4 space-y-2">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                  className="block px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
+              <li key={item.id}>
+                <a href={href(item.id)} className={linkClass}>
                   {item.name}
                 </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+              </li>
+            ))}
+          </ul>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        </div>
+
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-line/60"
+            aria-expanded={open}
+            aria-controls="mobilmeny"
+            aria-label={open ? "Lukk menyen" : "Åpne menyen"}
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <X className="h-6 w-6" aria-hidden /> : <Menu className="h-6 w-6" aria-hidden />}
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobilmeny" hidden={!open} className="border-y border-line bg-paper shadow-lg md:hidden">
+        <ul className="mx-auto max-w-5xl px-4 py-3">
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={href(item.id)}
+                onClick={() => setOpen(false)}
+                className="block rounded-md px-3 py-3 text-lg font-medium text-ink hover:bg-line/60 hover:text-brand"
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
   );
 }

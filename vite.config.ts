@@ -22,4 +22,18 @@ export default defineConfig({
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
+
+  // Forsiden og hvert case er egne HTML-filer, slik at hvert case får sin egen
+  // adresse (/prosjekter/<slug>/) med egen tittel og beskrivelse.
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        guidacle: path.resolve(__dirname, 'prosjekter/guidacle/index.html'),
+        masteroppgave: path.resolve(__dirname, 'prosjekter/masteroppgave/index.html'),
+        consultantServices: path.resolve(__dirname, 'prosjekter/consultant-services/index.html'),
+        skoleinspeksjon: path.resolve(__dirname, 'prosjekter/skoleinspeksjon/index.html'),
+      },
+    },
+  },
 })

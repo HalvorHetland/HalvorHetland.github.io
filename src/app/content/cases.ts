@@ -1,0 +1,469 @@
+// Innholdet i de fire casene. Tekstene er skrevet inn ordrett fra porteføljebriefen
+// (18.11.2026). Alt som er merket med todo(...) er fakta bare Halvor har, og vises
+// som en gul boks på siden. scripts/sjekk-todo.mjs stopper produksjonsbygget så
+// lenge det finnes todo(...) igjen i src/.
+
+import guidacleHjem from "../../assets/guidacle-hjem.webp";
+import guidacleWalk from "../../assets/guidacle-walk.webp";
+import tabellNy from "../../assets/consultant-tabell-ny.webp";
+import tabellGammel from "../../assets/consultant-tabell-gammel.webp";
+import dhis2 from "../../assets/dhis2-skoleinspeksjon.webp";
+import bachelorReport from "../../assets/Sluttrapport_Gruppe20.pdf";
+
+export type Img = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Telefonskjermbilde, vises smalere og side om side. */
+  phone?: boolean;
+};
+
+export type Todo = {
+  kind: "todo";
+  type: "FYLL INN" | "BEKREFT";
+  text: string;
+  /** Det jeg fant i kildene, som hjelp til Halvor. Vises bare lokalt. */
+  found?: string;
+};
+
+export type Block =
+  | { kind: "p"; text: string; lead?: string }
+  | { kind: "list"; intro?: string; items: { label: string; text: string }[] }
+  | { kind: "figure"; images: Img[]; caption?: string }
+  | Todo;
+
+export type Section = { heading: string; blocks: Block[] };
+
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  /** Setningen på kortet på forsiden. */
+  cardText: string;
+  /** Rollen på kortet på forsiden. */
+  cardRole: string | Todo;
+  featured?: boolean;
+  links: { label: string; href: string }[];
+  linksTodo?: Todo;
+  hero: { kind: "figure"; images: Img[]; caption?: string } | Todo;
+  sections: Section[];
+};
+
+export function todo(type: Todo["type"], text: string, found?: string): Todo {
+  return { kind: "todo", type, text, found };
+}
+
+const p = (text: string, lead?: string): Block => ({ kind: "p", text, lead });
+
+export const cases: CaseStudy[] = [
+  {
+    slug: "guidacle",
+    title: "Guidacle",
+    featured: true,
+    cardText: "En AI-lydguide som lager guiden for stedet du står på.",
+    cardRole: "Medgründer med ansvar for produkt og design.",
+    links: [
+      { label: "guidacle.com", href: "https://guidacle.com" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.guidacle.app",
+      },
+    ],
+    linksTodo: todo(
+      "BEKREFT",
+      "Nettsiden sier «iOS soon», mens CV-en sier åpen testing på App Store. Hva er riktig i dag?",
+    ),
+    hero: {
+      kind: "figure",
+      images: [
+        {
+          src: guidacleHjem,
+          alt: "Skjermbilde av hjemskjermen i Guidacle. Øverst står «Good afternoon» og «You are in Oslo, Norway», med en oransje knapp «Guide me now», snarveier til lagrede steder og rute, og Akershus festning som dagens sted.",
+          width: 600,
+          height: 1305,
+          phone: true,
+        },
+        {
+          src: guidacleWalk,
+          alt: "Skjermbilde av Walk & Talk-spilleren i Guidacle mens den forteller om Kirkegata i Oslo. Under avspillingskontrollene vises neste sted, Engebret Café, 92 meter unna, som spilles av når du kommer fram.",
+          width: 600,
+          height: 1305,
+          phone: true,
+        },
+      ],
+      caption: "Hjemskjermen og Walk & Talk-spilleren i Guidacle.",
+    },
+    sections: [
+      {
+        heading: "Kort fortalt",
+        blocks: [
+          p(
+            "Vanlige lydguider dekker bare stedene noen har laget en guide for. Guidacle lager guiden der du står, når du kommer dit. Appen bruker posisjonen din, henter åpne kilder som Wikipedia, Wikivoyage og Wikidata, og forteller om stedet mens du går. Appen støtter norsk, engelsk, tysk, fransk og spansk, og drives av Pluzz AS.",
+          ),
+        ],
+      },
+      {
+        heading: "Min rolle",
+        blocks: [
+          p(
+            "Jeg er medgründer og har ansvaret for produkt og design, og for helheten i løsningen: appen for iOS og Android, backend og KI-tjenestene bak. Koden skrives i stor grad med KI-verktøy. Jeg bestemmer hva som skal bygges, tar arkitektur- og teknologivalgene, tester og kvalitetssikrer.",
+          ),
+        ],
+      },
+      {
+        heading: "Problemet",
+        blocks: [
+          p(
+            "Folk på tur vil vite mer om det de går forbi, men vil ikke stoppe og lese på telefonen. Guiden må fungere med telefonen i lomma, og den må ha noe å si også på steder ingen har skrevet en guide for.",
+          ),
+          todo(
+            "FYLL INN",
+            "Hvordan fant dere ut at dette var et behov? Egne erfaringer, samtaler med folk, konkurrentanalyse?",
+          ),
+        ],
+      },
+      {
+        heading: "Prosessen",
+        blocks: [
+          {
+            kind: "list",
+            intro: "Funksjonene i appen i dag:",
+            items: [
+              {
+                label: "Walk & Talk:",
+                text: "start en tur, og appen forteller om stedene du passerer.",
+              },
+              {
+                label: "Om området:",
+                text: "episoder om området du er i, som kan høres hjemme eller på stedet.",
+              },
+              {
+                label: "Spør Guidacle:",
+                text: "still spørsmål om stedet du står på, og få forslag til rute.",
+              },
+              {
+                label: "Ruter og lagrede steder:",
+                text: "lagre steder og bygg en tur der fortellingen starter når du kommer fram.",
+              },
+            ],
+          },
+          todo(
+            "FYLL INN",
+            "Tidlige skisser eller Figma-filer. Legg inn to eller tre bilder som viser hvordan en skjerm har endret seg.",
+          ),
+          todo(
+            "FYLL INN",
+            "Testing med brukere. Hvem testet (antall, hva slags folk), hvordan (åpen testing, observasjon, samtaler), og de to eller tre viktigste funnene.",
+          ),
+          todo(
+            "FYLL INN",
+            "En eller to konkrete endringer dere gjorde på grunn av det testbrukerne sa eller gjorde. Dette er det viktigste avsnittet i hele caset.",
+          ),
+          p(
+            "Hver fortelling er et KI-kall som koster penger. Guiden må være god nok til at folk vil høre på, og billig nok til at tjenesten kan vokse. Jeg målte derfor kostnad mot kvalitet i produksjon, og brukte målingene til å velge løsning.",
+          ),
+          todo("FYLL INN", "Hva målte du, hva viste målingene, og hvilket valg tok du?"),
+        ],
+      },
+      {
+        heading: "Hva jeg lærte",
+        blocks: [
+          p(
+            "Å måle før jeg optimaliserer, og å ta ansvar for hele løsningen, også de kjedelige delene som utrulling, feilsøking hos ekte brukere og kostnader.",
+          ),
+          todo("FYLL INN", "En ting du ville gjort annerledes."),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "masteroppgave",
+    title: "Masteroppgaven og Sundvollen-stasjonen",
+    cardText:
+      "Hva koster det når en KI leser en nettside? Masteroppgave ved UiO med et eksperiment og en stand der besøkende testet det selv.",
+    cardRole: "Dette er mitt eget forskningsprosjekt.",
+    links: [],
+    hero: todo(
+      "FYLL INN",
+      "Toppbilde for caset, for eksempel fra standen på Sundvollen.",
+    ),
+    sections: [
+      {
+        heading: "Kort fortalt",
+        blocks: [
+          p(
+            "Stadig flere bruker KI-assistenter til å finne svar på nettsider. For å svare må modellen lese siden, og alt den leser koster regnekraft og energi. Masteroppgaven min undersøker hvordan designvalg på offentlige tjenestesider påvirker hvor mye en KI-modell må lese, og om svarene blir like gode. Oppgaven leveres i mai 2027.",
+          ),
+          todo("FYLL INN", "Arbeidstittel på oppgaven, hvis du vil ha den med."),
+        ],
+      },
+      {
+        heading: "Min rolle",
+        blocks: [
+          p(
+            "Dette er mitt eget forskningsprosjekt. Jeg har utformet eksperimentet, bygget måleverktøyene og designet standen.",
+          ),
+        ],
+      },
+      {
+        heading: "Problemet",
+        blocks: [
+          p(
+            "Nettsider er laget for mennesker. En forside kan være mange ganger større for en maskin enn teksten et menneske faktisk ser. I et utvalg på 31 norske tjenestesider var medianen for den ferdig lastede siden rundt 103 000 tokens, mens den synlige teksten var rundt 1 200.",
+          ),
+          todo(
+            "BEKREFT",
+            "At tallene fra pilotstudien kan publiseres før oppgaven er levert. Avklar med veileder.",
+          ),
+        ],
+      },
+      {
+        heading: "Prosessen",
+        blocks: [
+          p(
+            "For å vise problemet for folk som ikke jobber med KI, laget jeg en stand der besøkende brukte sin egen telefon. De valgte en av tre offentlige forsider (Oslo kommune, Posten eller Ruter) og en av ti oppgaver. Det samme spørsmålet ble sendt til en KI-modell to ganger: en gang med hele siden, og en gang med bare hovedinnholdet. Begge svarene ble vist ved siden av hverandre, sammen med hva de kostet. På 65 minutter kom det inn 50 spørsmål.",
+            "Stand på Sundvollen, september 2026.",
+          ),
+          todo("FYLL INN", "Hvilket arrangement var dette, og hvem var de besøkende?"),
+          p(
+            "Å lese hele siden kostet omtrent 45 ganger mer enn å lese utdraget. Men det billige svaret var ikke like godt. I 30 av 50 tilfeller ga hele siden noe utdraget manglet, og ingen av svarene fra utdraget inneholdt en lenke, mot 29 av 50 for hele siden. Å fjerne innhold for maskinen er altså ikke gratis.",
+            "Det jeg fant.",
+          ),
+          p(
+            "Funnene ble grunnlaget for et eksperiment. Jeg tar eksisterende offentlige nettsider og lager versjoner som følger fire designpraksiser: semantisk HTML, tekstalternativer etter WCAG, retningslinjer for bærekraftig webdesign og minimalt innhold. Deretter måler jeg hvor mye modellen må lese, hvor mye energi det bruker, og om svarene holder samme kvalitet.",
+            "Hovedstudien.",
+          ),
+          todo(
+            "FYLL INN",
+            "Bilder fra standen. Skjermbilder av de to svarene side om side fungerer godt.",
+          ),
+        ],
+      },
+      {
+        heading: "Hva jeg lærte",
+        blocks: [
+          p(
+            "Standen lærte meg mye om ærlighet i grensesnitt. Telleren på skjermen viste omtrent en fjerdedel av den reelle kostnaden, og noen av tekstene lovet mer presisjon enn målingene kunne gi. Når et grensesnitt viser tall, må usikkerheten vises like tydelig som tallet.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "consultant-services",
+    title: "Consultant Services, bacheloroppgave hos Intility",
+    cardText:
+      "Nytt system for timeføring og fakturering for konsulentene i Intility. Bacheloroppgave i gruppe på fem, karakter A.",
+    cardRole: todo(
+      "FYLL INN",
+      "Din rolle i teamet.",
+      "Rapporten (s. 15) oppgir deg som «Scrum Team/Backend-utvikler».",
+    ),
+    links: [
+      { label: "Sluttrapporten (PDF)", href: bachelorReport },
+      { label: "Koden på GitHub", href: "https://github.com/HalvorHetland/Bachelor-Prosjekt" },
+    ],
+    hero: {
+      kind: "figure",
+      images: [
+        {
+          src: tabellNy,
+          alt: "Skjermbilde av ordrelinjetabellen i Consultant Services med kolonnene beskrivelse, dato, tid, avdeling, produkt, pris og type. Den øverste raden er åpnet og viser konsulent, konsulentnivå, oppmøte, oppmøtepris og reise i en nedtrekksrad.",
+          width: 1209,
+          height: 568,
+        },
+      ],
+      caption:
+        "Den nye tabellen for ordrelinjer, med en nedtrekksrad for informasjonen som varierer. Figur 1.12 i sluttrapporten.",
+    },
+    sections: [
+      {
+        heading: "Kort fortalt",
+        blocks: [
+          p(
+            "Våren 2023 bygde vi Consultant Services for Intility: en webløsning der teknikere og konsulenter registrerer timer og kostnader, og der økonomiavdelingen fakturerer. Løsningen skulle erstatte et verktøy de ansatte unngikk å bruke.",
+          ),
+        ],
+      },
+      {
+        heading: "Min rolle",
+        blocks: [
+          p(
+            "Vi var fem studenter som jobbet smidig med Scrum og Kanban, og tre av oss satt hos Intility.",
+          ),
+          todo(
+            "FYLL INN",
+            "Din rolle. Rapporten oppgir deg som backendutvikler i teamet. Hva gjorde du i innsiktsarbeidet, designet og brukertestingen? Skriv bare det du faktisk gjorde.",
+          ),
+        ],
+      },
+      {
+        heading: "Problemet",
+        blocks: [
+          p(
+            "Intility hadde en konsulentkalkulator fra 2020 som skulle gi oversikt over fakturerbare timer. Brukerundersøkelser viste mangler i både brukervennlighet og funksjonalitet, og mange opplevde verktøyet som tungvint. Resultatet var manuelt arbeid for økonomiavdelingen.",
+          ),
+        ],
+      },
+      {
+        heading: "Prosessen",
+        blocks: [
+          p(
+            "Intility hadde skrevet en kravspesifikasjon på forhånd. Vi gikk gjennom den sammen med dem og delte kravene i tre prioritetsnivåer. I tillegg snakket vi direkte med teknikerne og konsulentene som brukte det gamle verktøyet. Den direkte kontakten ga mer enn de oppsummerte tilbakemeldingene vi fikk fra økonomiavdelingen.",
+            "Innsikt.",
+          ),
+          p(
+            "Vi skisserte i Figma og bygde på Bifrost, som er Intilitys designsystem. Universell utforming etter WCAG var et krav gjennom hele prosjektet.",
+            "Design.",
+          ),
+          todo(
+            "BEKREFT",
+            "At dere laget tre alternative design, testet dem på brukere og slo dem sammen til ett.",
+            "Rapporten s. 34 til 35 bekrefter: tre gruppemedlemmer laget hvert sitt design i Figma, dere brukertestet, snevret inn til en endelig løsning og testet den på nytt.",
+          ),
+          p(
+            "Vi gjennomførte utforskende testing, brukbarhetstesting og akseptansetesting, og brukte et spørreskjema i brukertestene.",
+            "Testing.",
+          ),
+          todo(
+            "BEKREFT",
+            "Antall testdeltakere, og at tabellen for ordrelinjer ble laget om med nedtrekk og at timeregistreringen ble forenklet etter tilbakemeldinger.",
+            "Rapporten bekrefter: «Det ble utført totalt ni brukbarhetstester» (testrapporten, del 2.4). Ny ordrelinjetabell med nedtrekk etter brukernes tilbakemeldinger (s. 40 til 41), og færre felt med valgfrie felt skjult i timeregistreringen (s. 41 til 42).",
+          ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: tabellGammel,
+                alt: "Skjermbilde av ordrelinjetabellen i den gamle konsulentkalkulatoren. Alle rader deler de samme ti kolonnene, og felt som ikke gjelder raden står som N/A eller NaN.",
+                width: 1209,
+                height: 444,
+              },
+            ],
+            caption:
+              "Før: tabellen i den gamle konsulentkalkulatoren, der felt som ikke gjaldt raden ble fylt med N/A eller NaN. Figur 1.11 i sluttrapporten.",
+          },
+          p(
+            "React, .NET, Entity Framework, REST-API, GitLab med CI/CD, OpenShift.",
+            "Teknologi:",
+          ),
+        ],
+      },
+      {
+        heading: "Hva jeg lærte",
+        blocks: [
+          p(
+            "En kravspesifikasjon viser hva kunden har bestilt, men ikke om løsningen passer for dem som skal bruke den. Kravene endret seg underveis, og vi måtte prioritere på nytt sammen med kunden flere ganger.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "skoleinspeksjon",
+    title: "Skoleinspeksjon på DHIS2",
+    cardText:
+      "App for skoleinspektører bygget på helse- og utdanningsplattformen DHIS2. Gruppeprosjekt i masteremnet IN5320, karakter A i emnet.",
+    cardRole: todo("FYLL INN", "Din rolle i gruppa."),
+    links: [],
+    hero: {
+      kind: "figure",
+      images: [
+        {
+          src: dhis2,
+          alt: "Skjermbilde av forsiden i School Inspection App for Edutopia. Til venstre er menyen med datainnsamling, besøksplanlegger og skoledashbord, og hurtigtall for seks skoler der tre trenger oppfølging. Til høyre er kort for å starte datainnsamling, planlegge skolebesøk, se siste inspeksjoner og analysere skolene.",
+          width: 1200,
+          height: 689,
+        },
+      ],
+      caption: "Forsiden i appen, med snarveier til de fire hoveddelene.",
+    },
+    sections: [
+      {
+        heading: "Kort fortalt",
+        blocks: [
+          p(
+            "I IN5320 ved UiO bygde gruppa mi en app for skoleinspektører i det fiktive landet Edutopia. Inspektørene bruker appen til å planlegge skolebesøk, gjennomføre inspeksjoner og analysere hvordan skolene utvikler seg.",
+          ),
+        ],
+      },
+      {
+        heading: "Min rolle",
+        blocks: [
+          todo(
+            "FYLL INN",
+            "Din rolle i gruppa, og hvilket semester dette var.",
+            "Prosjektmappen din ligger under «Høst 2025» i OneDrive.",
+          ),
+        ],
+      },
+      {
+        heading: "Problemet",
+        blocks: [
+          todo(
+            "FYLL INN",
+            "Briefen har ingen tekst for Problemet i dette caset, men alle casene skal ha samme overskrifter. Skriv to eller tre setninger, eller si fra om overskriften skal fjernes her.",
+          ),
+        ],
+      },
+      {
+        heading: "Prosessen",
+        blocks: [
+          p(
+            "velg skole, registrer data, gå gjennom funnene med rektor og lag tiltak, og til slutt oppsummering og signering.",
+            "Inspeksjon i fire steg:",
+          ),
+          p(
+            "en oversikt som sorterer skolene etter hvor kritisk situasjonen er, med kalender og historikk fra tidligere inspeksjoner.",
+            "Planlegging:",
+          ),
+          p(
+            "sammendrag, etterlevelse av standarder, utvikling over tid og sammenligning mellom skoler.",
+            "Analyse:",
+          ),
+          p(
+            "Vi valgte bevisst tabell i stedet for kart, fordi inspektørene trengte å sammenligne skoler raskt.",
+          ),
+          todo(
+            "BEKREFT",
+            "At Edutopia er et tenkt land fra emnet, og at begrunnelsen for tabell i stedet for kart stemmer. README sier bare at det var et designvalg.",
+            "README-en i prosjektet sier «Map visualization not implemented (only table view; Design Choice)».",
+          ),
+          todo("FYLL INN", "Skjermbilder av de fire stegene."),
+        ],
+      },
+      {
+        heading: "Hva jeg lærte",
+        blocks: [
+          todo(
+            "FYLL INN",
+            "En eller to setninger. For eksempel om å designe innenfor rammene til en stor plattform.",
+          ),
+        ],
+      },
+    ],
+  },
+];
+
+export const otherProjects = [
+  {
+    title: "School Dashboard",
+    // Oversatt fra den engelske teksten på dagens side. Se todo under.
+    text: "En dashbordapp der skoler kan følge med på resultater og oppmøte.",
+    href: "https://github.com/HalvorHetland/SchoolDashboardApp",
+  },
+  {
+    title: "Organizer AI",
+    text: "En KI-drevet organisator som håndterer oppgaver og timeplaner med naturlig språk.",
+    href: "https://github.com/HalvorHetland/OrganizerAi",
+  },
+];
+
+export const otherProjectsTodo = todo(
+  "BEKREFT",
+  "Briefen ga ingen norsk setning for disse to. Setningene er oversatt fra den engelske teksten på dagens side. Stemmer de?",
+);
+
+export function caseUrl(slug: string) {
+  return `/prosjekter/${slug}/`;
+}

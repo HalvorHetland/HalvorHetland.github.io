@@ -1,29 +1,25 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (function() {
-        var stored = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (stored === 'dark' || (!stored && prefersDark)) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
-    <title>Halvor Hetland | Portfolio</title>
-    <meta name="description" content="Halvor Hetland — Solution Developer and Informatics student specializing in user-centered IT systems, software engineering, and prototyping." />
+    <script src="/tema.js"></script>
+    <title>Halvor Hetland | UX, produkt og teknologi</title>
+    <meta name="description" content="Halvor Hetland. Masterstudent i design, bruk og interaksjon ved UiO. UX, produkt og teknologi." />
     <meta name="author" content="Halvor Hetland" />
-    <meta property="og:title" content="Halvor Hetland | Portfolio" />
-    <meta property="og:description" content="Solution Developer and Informatics student specializing in user-centered IT systems and smart digital solutions." />
+    <meta property="og:title" content="Halvor Hetland | UX, produkt og teknologi" />
+    <meta property="og:description" content="Halvor Hetland. Masterstudent i design, bruk og interaksjon ved UiO. UX, produkt og teknologi." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://halvorhetland.no" />
-    <link rel="canonical" href="https://halvorhetland.no" />
+    <meta property="og:url" content="https://halvorhetland.no/" />
+    <meta property="og:image" content="https://halvorhetland.no/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Halvor Hetland. UX, produkt og teknologi." />
+    <meta property="og:locale" content="nb_NO" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://halvorhetland.no/" />
   </head>
-
-    <body>
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

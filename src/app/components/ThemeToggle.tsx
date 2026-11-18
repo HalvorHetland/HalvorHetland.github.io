@@ -1,5 +1,4 @@
 import { Moon, Sun } from "lucide-react";
-import { Button } from "./ui/button";
 
 interface ThemeToggleProps {
   theme: "dark" | "light";
@@ -7,19 +6,16 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
+  const label = theme === "dark" ? "Bytt til lyst tema" : "Bytt til mørkt tema";
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      className="w-9 h-9 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
+    <button
+      type="button"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-line/60"
       onClick={onToggle}
-      aria-label="Toggle theme"
+      aria-label={label}
+      title={label}
     >
-      {theme === "dark" ? (
-        <Sun className="w-4 h-4" />
-      ) : (
-        <Moon className="w-4 h-4" />
-      )}
-    </Button>
+      {theme === "dark" ? <Sun className="h-5 w-5" aria-hidden /> : <Moon className="h-5 w-5" aria-hidden />}
+    </button>
   );
 }

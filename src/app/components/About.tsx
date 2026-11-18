@@ -1,81 +1,39 @@
-import { Card, CardContent } from "./ui/card";
-import { motion } from "motion/react";
-import { Bot, Container, Monitor, Layout } from "lucide-react";
+import { Section } from "./Section";
 
 export function About() {
   return (
-    <section id="about" className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            About Me
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            A bit about who I am and what I'm passionate about
+    <Section id="om-meg" title="Om meg" tone="surface">
+      <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-14">
+        <div className="max-w-prose space-y-5 text-lg leading-relaxed text-ink">
+          <p>
+            Jeg er medgründer i Pluzz AS, der vi lager Guidacle, en AI-lydguide som forteller om stedene du går
+            forbi. Der har jeg ansvaret for produkt og design, og for at helheten henger sammen fra app til
+            backend. Jeg bruker KI-verktøy aktivt i utviklingen. Min jobb er å bestemme hva som skal bygges, ta
+            arkitektur- og teknologivalgene og kvalitetssikre resultatet.
           </p>
-        </motion.div>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <Card className="border-2 hover:border-blue-200 transition-all">
-            <CardContent className="pt-6">
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-lg">
-                I'm a computer science student and solution developer interested in <span className="font-semibold text-blue-600">distributed systems</span>, 
-                <span className="font-semibold text-blue-600"> networking</span>, and <span className="font-semibold text-blue-600">backend development</span>.
-              </p>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
-                Currently pursuing my Master's degree in Informatics: Design, Use & Interaction at the University of Oslo, 
-                I specialize in creating user-centered IT systems and smart digital solutions. My background combines 
-                software engineering expertise with a strong focus on prototyping and agile development methods.
-              </p>
-              
-              <div className="mt-8 pt-6 border-t border-gray-200">
-                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Currently Learning:</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex items-start gap-3">
-                    <Bot className="w-5 h-5 text-blue-600 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-800 dark:text-gray-200">Advanced AI Tools</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">LLMs, agents, and AI-powered workflows</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Container className="w-5 h-5 text-purple-600 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-800 dark:text-gray-200">Docker</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Containerization and local dev environments</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Monitor className="w-5 h-5 text-yellow-600 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-800 dark:text-gray-200">HCI</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Human-computer interaction research and design</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Layout className="w-5 h-5 text-indigo-600 mt-0.5" />
-                    <div>
-                      <p className="font-medium text-gray-800 dark:text-gray-200">Frontend Dev</p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">Modern frameworks, animations, and UX polish</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+          <p>
+            Før masteren jobbet jeg et år som teknisk konsulent hos Eye-share i Stavanger, tett på kundene. Der
+            lærte jeg å oversette mellom det kundene trenger og det teknologien kan levere.
+          </p>
+          <p>
+            Ved siden av studiene er jeg gruppelærer i IN5320 ved UiO, et masteremne om utvikling på store
+            plattformer. Å forklare noe så godt at andre kommer videre på egen hånd, er noe av det jeg liker best.
+          </p>
+          <p>
+            Bakgrunnen min er bred med vilje: ett år kunst og design, en bachelor i anvendt datateknologi med
+            studieretning menneske maskin interaksjon, og en master i design, bruk og interaksjon.
+          </p>
+        </div>
+        <div className="self-start rounded-xl border-l-4 border-brand bg-paper p-6">
+          <h3 id="ser-etter-tittel" className="text-xl font-semibold text-ink">
+            Hva jeg ser etter
+          </h3>
+          <p className="mt-3 leading-relaxed text-ink">
+            Jeg er ferdig med masteren i juni 2027 og ser etter en jobb fra sommeren 2027 innen UX-design,
+            tjenestedesign, produkt eller teknologirådgivning.
+          </p>
+        </div>
       </div>
-    </section>
+    </Section>
   );
 }

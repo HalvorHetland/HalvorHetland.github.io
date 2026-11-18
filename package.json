@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/sjekk-todo.mjs && vite build",
+    "build:utkast": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
