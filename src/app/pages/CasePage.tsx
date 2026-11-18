@@ -73,6 +73,7 @@ export function CasePage({ item }: { item: CaseStudy }) {
               ))}
             </ul>
           )}
+          {item.linksNote && <p className="mt-3 text-ink-muted">{item.linksNote}</p>}
           {item.linksTodo && <TodoBox item={item.linksTodo} />}
         </header>
 

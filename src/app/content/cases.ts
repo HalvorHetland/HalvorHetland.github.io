@@ -5,6 +5,7 @@
 
 import guidacleHjem from "../../assets/guidacle-hjem.webp";
 import guidacleWalk from "../../assets/guidacle-walk.webp";
+import guidacleForslag from "../../assets/guidacle-spiller-forslag.webp";
 import tabellNy from "../../assets/consultant-tabell-ny.webp";
 import tabellGammel from "../../assets/consultant-tabell-gammel.webp";
 import dhis2 from "../../assets/dhis2-skoleinspeksjon.webp";
@@ -44,6 +45,7 @@ export type CaseStudy = {
   cardRole: string | Todo;
   featured?: boolean;
   links: { label: string; href: string }[];
+  linksNote?: string;
   linksTodo?: Todo;
   hero: { kind: "figure"; images: Img[]; caption?: string } | Todo;
   sections: Section[];
@@ -69,10 +71,7 @@ export const cases: CaseStudy[] = [
         href: "https://play.google.com/store/apps/details?id=com.guidacle.app",
       },
     ],
-    linksTodo: todo(
-      "BEKREFT",
-      "Nettsiden sier «iOS soon», mens CV-en sier åpen testing på App Store. Hva er riktig i dag?",
-    ),
+    linksNote: "iOS kommer snart.",
     hero: {
       kind: "figure",
       images: [
@@ -116,9 +115,8 @@ export const cases: CaseStudy[] = [
           p(
             "Folk på tur vil vite mer om det de går forbi, men vil ikke stoppe og lese på telefonen. Guiden må fungere med telefonen i lomma, og den må ha noe å si også på steder ingen har skrevet en guide for.",
           ),
-          todo(
-            "FYLL INN",
-            "Hvordan fant dere ut at dette var et behov? Egne erfaringer, samtaler med folk, konkurrentanalyse?",
+          p(
+            "Vi startet med en spørreundersøkelse blant 74 voksne og ti dybdeintervjuer. 28 prosent sa at de ikke hadde en god løsning på dette i dag, og 24 prosent ville betalt for det til riktig pris. Ni av ti av dem vi intervjuet reiste på storbyferie i utlandet. Vi så også på konkurrentene: hos VoiceMap koster det 4 000 til 10 000 dollar å lage én guidet tur, så de fleste steder får aldri en guide.",
           ),
         ],
       },
@@ -147,22 +145,46 @@ export const cases: CaseStudy[] = [
               },
             ],
           },
-          todo(
-            "FYLL INN",
-            "Tidlige skisser eller Figma-filer. Legg inn to eller tre bilder som viser hvordan en skjerm har endret seg.",
+          {
+            kind: "figure",
+            images: [
+              {
+                src: guidacleWalk,
+                alt: "Skjermbilde av den gamle tur-spilleren i Guidacle. Et kvadratisk bilde av Kirkegata står midt på skjermen, med navnet under og avspillingskontrollene nederst.",
+                width: 600,
+                height: 1305,
+                phone: true,
+              },
+            ],
+            caption: "Før: tur-spilleren slik den så ut 1. november, med et kvadratisk bilde.",
+          },
+          {
+            kind: "figure",
+            images: [
+              {
+                src: guidacleForslag,
+                alt: "Tre forslag til ny tur-spiller side om side, alle med et bilde av Sentrum kino. A har en hard kant under bildet. B lar bildet gli over i den mørke bakgrunnen, med navnet på overgangen. C lar bildet fortsette bak avspillingskontrollene.",
+                width: 1328,
+                height: 993,
+              },
+            ],
+            caption:
+              "Tre forslag til ny tur-spiller, laget som ekte skjermer: A med hard kant under bildet, B der bildet glir over i det mørke, og C der bildet fortsetter bak knappene. Jeg valgte B.",
+          },
+          p(
+            "Vi testet appen i åpen testing på Google Play og på egne testturer i Oslo, der jeg snakket inn notater underveis. Etter hver tur fikk testerne et kort spørsmål i appen om turen var verdt tiden. De viktigste funnene: appen brukte for mye tid på steder som ikke var interessante, fortellingen sa ikke hvor stedet lå i forhold til deg, og det ble for lenge stille mellom delene av en fortelling.",
+            "Testing.",
           ),
-          todo(
-            "FYLL INN",
-            "Testing med brukere. Hvem testet (antall, hva slags folk), hvordan (åpen testing, observasjon, samtaler), og de to eller tre viktigste funnene.",
-          ),
-          todo(
-            "FYLL INN",
-            "En eller to konkrete endringer dere gjorde på grunn av det testbrukerne sa eller gjorde. Dette er det viktigste avsnittet i hele caset.",
+          p(
+            "På en testtur ble turen registrert som null kilometer. Appen mistet posisjonen når telefonen ble låst og lagt i lomma, som er akkurat slik den skal brukes. Nå ber appen om posisjon i bakgrunnen én gang når du starter en tur, og viser en tydelig melding med vei til innstillingene hvis du sier nei.",
+            "Det vi endret.",
           ),
           p(
             "Hver fortelling er et KI-kall som koster penger. Guiden må være god nok til at folk vil høre på, og billig nok til at tjenesten kan vokse. Jeg målte derfor kostnad mot kvalitet i produksjon, og brukte målingene til å velge løsning.",
           ),
-          todo("FYLL INN", "Hva målte du, hva viste målingene, og hvilket valg tok du?"),
+          p(
+            "Jeg målte hva hver fortelling kostet og hvor lenge folk ventet før lyden startet. Valget ble å lage hver fortelling én gang og dele den med alle som går forbi stedet. Da koster et nytt sted rundt 0,31 dollar per språk, mot 4 000 til 10 000 dollar for én tur laget av mennesker hos VoiceMap. Det som koster per bruker, som spørsmål til Spør Guidacle, ligger på rundt 0,55 dollar per aktiv bruker i måneden. For ventetiden begynte vi å forberede fortellingen før du kommer fram. Etter det startet 90 prosent av fortellingene på under tre sekunder.",
+          ),
         ],
       },
       {
@@ -171,7 +193,9 @@ export const cases: CaseStudy[] = [
           p(
             "Å måle før jeg optimaliserer, og å ta ansvar for hele løsningen, også de kjedelige delene som utrulling, feilsøking hos ekte brukere og kostnader.",
           ),
-          todo("FYLL INN", "En ting du ville gjort annerledes."),
+          p(
+            "Jeg ville testet med ekte brukere tidligere og oftere, i stedet for å stole så mye på mine egne turer.",
+          ),
         ],
       },
     ],
