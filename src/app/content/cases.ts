@@ -10,6 +10,10 @@ import tabellNy from "../../assets/consultant-tabell-ny.webp";
 import tabellGammel from "../../assets/consultant-tabell-gammel.webp";
 import dhis2 from "../../assets/dhis2-skoleinspeksjon.webp";
 import dhis2Skisser from "../../assets/dhis2-papirskisser.webp";
+import dhis2Steg1 from "../../assets/dhis2-steg1.webp";
+import dhis2Steg2 from "../../assets/dhis2-steg2.webp";
+import dhis2Steg3 from "../../assets/dhis2-steg3.webp";
+import dhis2Steg4 from "../../assets/dhis2-steg4.webp";
 import bachelorReport from "../../assets/Sluttrapport_Gruppe20.pdf";
 
 export type Img = {
@@ -426,6 +430,26 @@ export const cases: CaseStudy[] = [
             "velg skole, registrer data, gå gjennom funnene med rektor og lag tiltak, og til slutt oppsummering og signering.",
             "Inspeksjon i fire steg:",
           ),
+          {
+            kind: "figure",
+            images: [{ src: dhis2Steg1, alt: "Skjermbilde av steg 1 i inspeksjonsskjemaet. Inspektøren har valgt skolen Bethel LBS. Under står det at skolen sist ble inspisert 11. november og at ett tiltak fortsatt er åpent, og inspektøren velger mellom rutineinspeksjon og oppfølging.", width: 766, height: 568 }],
+            caption: "Steg 1: inspektøren velger skole og type inspeksjon, og ser når skolen sist ble inspisert og hvor mange tiltak som fortsatt er åpne. Skjermbildene er tatt i november 2026, etter at appen ble flyttet over til en nyere DHIS2-instans.",
+          },
+          {
+            kind: "figure",
+            images: [{ src: dhis2Steg2, alt: "Skjermbilde av steg 2. Under hvert felt for klasserom og toaletter står verdien fra forrige inspeksjon. Toalettfeltet har en advarsel om at tallet har økt med 50 prosent siden sist og avviker fra skoletellingen.", width: 766, height: 568 }],
+            caption: "Steg 2: hvert spørsmål viser hva som ble funnet sist. Når et tall endrer seg mye, ber appen inspektøren sjekke det.",
+          },
+          {
+            kind: "figure",
+            images: [{ src: dhis2Steg3, alt: "Skjermbilde av steg 3. En gul boks lister sju verdier som bør dobbeltsjekkes, med en avkrysningsboks for å bekrefte dem. Under er en tabell som sammenligner dette besøket med forrige inspeksjon og skoletellingen fra 2025.", width: 766, height: 568 }],
+            caption: "Steg 3: før gjennomgangen med rektor samler appen verdiene som bør dobbeltsjekkes, og sammenligner med forrige inspeksjon og skoletellingen.",
+          },
+          {
+            kind: "figure",
+            images: [{ src: dhis2Steg4, alt: "Skjermbilde av steg 4 med inspeksjonsrapporten: skole, dato, inspektør, type inspeksjon og samlet tilstand, fulgt av en tabell med funnene.", width: 766, height: 568 }],
+            caption: "Steg 4: rapporten som inspektøren og rektor går gjennom og signerer sammen.",
+          },
           p(
             "en oversikt som sorterer skolene etter hvor kritisk situasjonen er, med kalender og historikk fra tidligere inspeksjoner.",
             "Planlegging:",
@@ -450,7 +474,6 @@ export const cases: CaseStudy[] = [
           p(
             "Vi skisserte først et kart med fargekoder for skolene, men valgte bevisst en sorterbar tabell. Den gjør det lett å sammenligne poeng, besøksdatoer og status, og den laster raskt på enkle enheter med ustabilt nett.",
           ),
-          todo("FYLL INN", "Skjermbilder av de fire stegene."),
         ],
       },
       {
