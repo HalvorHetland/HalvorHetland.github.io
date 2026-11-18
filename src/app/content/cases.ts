@@ -7,6 +7,8 @@ import guidacleHjem from "../../assets/guidacle-hjem.webp";
 import guidacleWalk from "../../assets/guidacle-walk.webp";
 import guidacleForslag from "../../assets/guidacle-spiller-forslag.webp";
 import tabellNy from "../../assets/consultant-tabell-ny.webp";
+import sbvLyser from "../../assets/sbv-dukken-lyser.webp";
+import sbvTraader from "../../assets/sbv-dukken-traader.webp";
 import tabellGammel from "../../assets/consultant-tabell-gammel.webp";
 import dhis2 from "../../assets/dhis2-skoleinspeksjon.webp";
 import dhis2Skisser from "../../assets/dhis2-papirskisser.webp";
@@ -279,6 +281,100 @@ export const cases: CaseStudy[] = [
     ],
   },
   {
+    slug: "sustained-by-voices",
+    title: "Sustained by voices",
+    cardText:
+      "En dukke som bare reiser seg når rommet snakker til den. Utstilling i masteremnet IN5120 Tangible Interaction, bygget med Arduino, lydsensor og motor.",
+    cardRole: "Mye av det tekniske: Arduino, lydsensoren og motorbasen dukken står på.",
+    links: [],
+    hero: {
+      kind: "figure",
+      images: [
+        {
+          src: sbvLyser,
+          alt: "Den tildekkede dukken i et helt mørkt rom. Lys fra innsiden får det hvite stoffet til å gløde nederst, mens resten av figuren forsvinner i mørket.",
+          width: 900,
+          height: 900,
+        },
+      ],
+      caption: "Dukken lyser innenfra når det er lyd i rommet.",
+    },
+    sections: [
+      {
+        heading: "Kort fortalt",
+        blocks: [
+          p(
+            "Våren 2026 laget vi en utstilling i IN5120 Tangible Interaction ved UiO. Midt i et mørkt rom sitter en dukke tildekket av hvitt stoff, med hodet bøyd. Når noen i rommet lager lyd, løfter den seg og begynner å lyse med en puls. Blir det stille, synker den sammen igjen. Utstillingen het «Sustained by voices».",
+          ),
+        ],
+      },
+      {
+        heading: "Min rolle",
+        blocks: [
+          p(
+            "Vi var fem på gruppa. Jeg jobbet mest med det tekniske: Arduino-oppsettet, lydsensoren og basen med motoren som dukken står på.",
+          ),
+        ],
+      },
+      {
+        heading: "Problemet",
+        blocks: [
+          p(
+            "Vi jobbet med puls. Vi ville vise at noe levende trenger at noen gir det oppmerksomhet: dukken har bare liv så lenge stemmene i rommet holder den oppe. Utfordringen var å få de besøkende til å forstå det uten skilt eller forklaring, bare gjennom det de så, hørte og gjorde selv.",
+          ),
+        ],
+      },
+      {
+        heading: "Prosessen",
+        blocks: [
+          p(
+            "Vi startet med post-it-lapper og raske skisser. På lappene står ideer som resonans, solstorm, ringvirkninger og puls-storm. Det som gikk igjen, var at noe skulle reagere på menneskene rundt seg og vokse eller dø ut med dem.",
+            "Ideer.",
+          ),
+          p(
+            "Et program på en datamaskin lytter på lyden i rommet. Omtrent hvert andre sekund sjekker det om det har vært lyd over en terskel. Med lyd går dukken ett trinn opp, uten lyd ett trinn ned, på en skala fra 1 til 5. En Arduino styrer en trinnmotor i basen som løfter dukken i tynne tråder. En annen Arduino styrer 300 lysdioder som pulserer raskere og sterkere jo høyere dukken kommer. Med noen sekunders mellomrom spiller dukken en lyd som ber om å bli snakket til.",
+            "Slik virker den.",
+          ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: sbvTraader,
+                alt: "Dukken under hvitt stoff, hengt opp i tynne tråder fra taket og plassert på svart stoff. Hodet henger ned mot brystet.",
+                width: 900,
+                height: 1080,
+              },
+            ],
+            caption: "Trådene fra motoren i basen løfter dukken ett trinn for hver gang det er lyd i rommet.",
+          },
+          p(
+            "Vi kunne også ta livet av dukken med en knapp. Da slukker lyset, stemmene i rommet kommer tilbake som ekko, og dukken synker sakte sammen.",
+            "Når lyden forsvinner.",
+          ),
+          p(
+            "Rommet var mørkt, med en dyster bakgrunnslyd. Mange av de besøkende ble litt skremt, særlig når dukken plutselig rykket opp fordi noen sa noe. Det ga en spenning vi ikke hadde planlagt: blir du stille av skrekk, synker dukken sammen igjen.",
+            "Utstillingen.",
+          ),
+          todo(
+            "FYLL INN",
+            "Flere bilder fra prosessen: post-it-lappene, verkstedet med utstillingsdukken og oppsettet med elektronikken. De ligger ikke på disk ennå. Lagre dem i en mappe i Nedlastinger som heter sustained-by-voices.",
+          ),
+        ],
+      },
+      {
+        heading: "Hva jeg lærte",
+        blocks: [
+          p(
+            "At timing er en del av designet. Dukken bestemmer seg bare omtrent hvert andre sekund, med litt tilfeldig variasjon, og den lille forsinkelsen gjorde at bevegelsen føltes levende i stedet for mekanisk.",
+          ),
+          p(
+            "Og at rommet styrer opplevelsen like mye som teknologien. Mørket og lyden gjorde at folk tolket helt enkle bevegelser som noe uhyggelig.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     slug: "consultant-services",
     title: "Consultant Services, bacheloroppgave hos Intility",
     cardText:
@@ -450,6 +546,10 @@ export const cases: CaseStudy[] = [
             images: [{ src: dhis2Steg4, alt: "Skjermbilde av steg 4 med inspeksjonsrapporten: skole, dato, inspektør, type inspeksjon og samlet tilstand, fulgt av en tabell med funnene.", width: 766, height: 568 }],
             caption: "Steg 4: rapporten som inspektøren og rektor går gjennom og signerer sammen.",
           },
+          p(
+            "Vi måtte bygge appen med komponentene og designsystemet til DHIS2. Det er derfor den ser ut som resten av plattformen, og ikke som noe vi ville tegnet fra bunnen. Når vi ikke kunne velge farger og komponenter fritt, handlet designarbeidet mest om flyten: rekkefølgen på stegene, og hva inspektøren får se når.",
+            "Designsystemet.",
+          ),
           p(
             "en oversikt som sorterer skolene etter hvor kritisk situasjonen er, med kalender og historikk fra tidligere inspeksjoner.",
             "Planlegging:",

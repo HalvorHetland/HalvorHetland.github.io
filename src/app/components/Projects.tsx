@@ -24,7 +24,7 @@ function CaseCard({ item }: { item: CaseStudy }) {
   return (
     <article
       className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow focus-within:ring-[3px] focus-within:ring-brand focus-within:ring-offset-2 focus-within:ring-offset-paper hover:shadow-lg ${
-        featured ? "md:col-span-3 md:grid md:grid-cols-[1fr_1fr]" : ""
+        featured ? "md:col-span-2 md:grid md:grid-cols-[1fr_1fr]" : ""
       }`}
     >
       {featured && item.hero.kind === "figure" && (
@@ -67,7 +67,7 @@ function CaseCard({ item }: { item: CaseStudy }) {
 export function Projects() {
   return (
     <Section id="prosjekter" title="Prosjekter">
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {cases.map((c) => (
           <CaseCard key={c.slug} item={c} />
         ))}
