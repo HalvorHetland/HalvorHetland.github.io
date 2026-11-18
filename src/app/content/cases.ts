@@ -278,11 +278,7 @@ export const cases: CaseStudy[] = [
     title: "Consultant Services, bacheloroppgave hos Intility",
     cardText:
       "Nytt system for timeføring og fakturering for konsulentene i Intility. Bacheloroppgave i gruppe på fem, karakter A.",
-    cardRole: todo(
-      "FYLL INN",
-      "Din rolle i teamet.",
-      "Rapporten (s. 15) oppgir deg som «Scrum Team/Backend-utvikler».",
-    ),
+    cardRole: "Backendutvikler. Jobbet med databasemodellen, API-et og brukertestene.",
     links: [
       { label: "Sluttrapporten (PDF)", href: bachelorReport },
       { label: "Koden på GitHub", href: "https://github.com/HalvorHetland/Bachelor-Prosjekt" },
@@ -315,9 +311,8 @@ export const cases: CaseStudy[] = [
           p(
             "Vi var fem studenter som jobbet smidig med Scrum og Kanban, og tre av oss satt hos Intility.",
           ),
-          todo(
-            "FYLL INN",
-            "Din rolle. Rapporten oppgir deg som backendutvikler i teamet. Hva gjorde du i innsiktsarbeidet, designet og brukertestingen? Skriv bare det du faktisk gjorde.",
+          p(
+            "Jeg var backendutvikler i teamet. De første ukene var jeg på utveksling i Amsterdam og var med på designarbeidet gjennom digitale møter. Da jeg kom tilbake, jobbet jeg med databasemodellen og REST-API-et i .NET, og jeg var med på samtalene med brukerne, prioriteringen av kravene og brukertestene.",
           ),
         ],
       },
@@ -340,19 +335,15 @@ export const cases: CaseStudy[] = [
             "Vi skisserte i Figma og bygde på Bifrost, som er Intilitys designsystem. Universell utforming etter WCAG var et krav gjennom hele prosjektet.",
             "Design.",
           ),
-          todo(
-            "BEKREFT",
-            "At dere laget tre alternative design, testet dem på brukere og slo dem sammen til ett.",
-            "Rapporten s. 34 til 35 bekrefter: tre gruppemedlemmer laget hvert sitt design i Figma, dere brukertestet, snevret inn til en endelig løsning og testet den på nytt.",
+          p(
+            "Tre i gruppa laget hvert sitt designforslag i Figma. Vi brukertestet forslagene, slo sammen de delene brukerne likte best, og testet den samlede løsningen på nytt.",
           ),
           p(
             "Vi gjennomførte utforskende testing, brukbarhetstesting og akseptansetesting, og brukte et spørreskjema i brukertestene.",
             "Testing.",
           ),
-          todo(
-            "BEKREFT",
-            "Antall testdeltakere, og at tabellen for ordrelinjer ble laget om med nedtrekk og at timeregistreringen ble forenklet etter tilbakemeldinger.",
-            "Rapporten bekrefter: «Det ble utført totalt ni brukbarhetstester» (testrapporten, del 2.4). Ny ordrelinjetabell med nedtrekk etter brukernes tilbakemeldinger (s. 40 til 41), og færre felt med valgfrie felt skjult i timeregistreringen (s. 41 til 42).",
+          p(
+            "Vi gjennomførte ni brukbarhetstester. Etter tilbakemeldingene laget vi om tabellen for ordrelinjer, slik at informasjonen som varierer ligger i en nedtrekksrad. I timeregistreringen fjernet vi felt og skjulte de valgfrie.",
           ),
           {
             kind: "figure",
