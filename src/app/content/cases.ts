@@ -228,7 +228,7 @@ export const cases: CaseStudy[] = [
     featuredLabel: "Nyeste prosjekt",
     cardText: "En app som viser studenter hva de har krav på, hvem som gir det og hvordan de får det.",
     cardRole: "Medgründer med ansvar for produkt, design og innhold.",
-    links: [],
+    links: [{ label: "Studentguiden på nett", href: "https://pluzzas.github.io/studentguiden/app/" }],
     linksNote: "Appen er i testing på iOS og Android, og er ikke lansert ennå.",
     hero: {
       kind: "figure",
