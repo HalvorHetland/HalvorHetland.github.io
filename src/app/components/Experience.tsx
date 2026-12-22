@@ -2,16 +2,16 @@ import { Section } from "./Section";
 
 const experiences = [
   {
-    title: "Gruppelærer",
-    org: "Institutt for informatikk, Universitetet i Oslo",
-    period: "August 2026 til nå, 25 prosent stilling",
-    text: "Gruppelærer i IN5320 Development in Platform Ecosystems, et masteremne jeg selv fullførte med A. Jeg holder gruppetimer og veileder studentgrupper som bygger apper på DHIS2, fram til innlevering og muntlig eksamen.",
+    title: "Medgründer, produkt og design",
+    org: "Pluzz AS, Oslo",
+    period: "Mai 2026 til nå",
+    text: "Var med på å starte Pluzz AS, som lager apper. Den første er AI-lydguiden Guidacle, som er lansert på App Store og Google Play. Den andre er Studentguiden, som er i testing. Ansvar for produkt og design, og for helheten i løsningene.",
   },
   {
-    title: "Medgründer",
-    org: "Pluzz AS (Guidacle), Oslo",
-    period: "Mai 2026 til nå",
-    text: "Var med på å starte Pluzz AS, som lager AI-lydguiden Guidacle. Ansvar for produkt og design, og for helheten i løsningen.",
+    title: "Gruppelærer",
+    org: "Institutt for informatikk, Universitetet i Oslo",
+    period: "August til november 2026, 25 prosent stilling",
+    text: "Gruppelærer i IN5320 Development in Platform Ecosystems, et masteremne jeg selv fullførte med A. Jeg holdt gruppetimer og veiledet studentgrupper som bygget apper på DHIS2.",
   },
   {
     title: "Teknisk konsulent",
@@ -22,7 +22,7 @@ const experiences = [
   {
     title: "Turntrener",
     org: "Nordstrand turnforening og Sandnes turnforening",
-    period: "2017 til 2022",
+    period: "2016 til 2022",
     text: "Trener for unge gymnaster. Planla og ledet treninger.",
   },
 ];

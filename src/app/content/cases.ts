@@ -1,11 +1,15 @@
-// Innholdet i de fire casene. Tekstene er skrevet inn ordrett fra porteføljebriefen
-// (18.11.2026). Alt som er merket med todo(...) er fakta bare Halvor har, og vises
+// Innholdet i casene. Tekstene er skrevet inn ordrett fra porteføljebriefen
+// (18.11.2026), bortsett fra Studentguiden, som kom til 22.12.2026. Alt som er merket med todo(...) er fakta bare Halvor har, og vises
 // som en gul boks på siden. scripts/sjekk-todo.mjs stopper produksjonsbygget så
 // lenge det finnes todo(...) igjen i src/.
 
 import guidacleHjem from "../../assets/guidacle-hjem.webp";
 import guidacleWalk from "../../assets/guidacle-walk.webp";
 import guidacleForslag from "../../assets/guidacle-spiller-forslag.webp";
+import sgHjem from "../../assets/studentguiden-hjem.webp";
+import sgSveip from "../../assets/studentguiden-sveip.webp";
+import sgMineFor from "../../assets/studentguiden-mine-for.webp";
+import sgMineEtter from "../../assets/studentguiden-mine-etter.webp";
 import tabellNy from "../../assets/consultant-tabell-ny.webp";
 import masterStand from "../../assets/master-stand.webp";
 import masterToSvar from "../../assets/master-to-svar.webp";
@@ -58,6 +62,8 @@ export type CaseStudy = {
   /** Rollen på kortet på forsiden. */
   cardRole: string | Todo;
   featured?: boolean;
+  /** Merkelappen over tittelen når kortet er stort. */
+  featuredLabel?: string;
   links: { label: string; href: string }[];
   linksNote?: string;
   linksTodo?: Todo;
@@ -76,16 +82,17 @@ export const cases: CaseStudy[] = [
     slug: "guidacle",
     title: "Guidacle",
     featured: true,
+    featuredLabel: "Hovedcase",
     cardText: "En AI-lydguide som lager guiden for stedet du står på.",
     cardRole: "Medgründer med ansvar for produkt og design.",
     links: [
       { label: "guidacle.com", href: "https://guidacle.com" },
+      { label: "App Store", href: "https://apps.apple.com/app/id6829468837" },
       {
         label: "Google Play",
         href: "https://play.google.com/store/apps/details?id=com.guidacle.app",
       },
     ],
-    linksNote: "iOS kommer snart.",
     hero: {
       kind: "figure",
       images: [
@@ -209,6 +216,128 @@ export const cases: CaseStudy[] = [
           ),
           p(
             "Jeg ville testet med ekte brukere tidligere og oftere, i stedet for å stole så mye på mine egne turer.",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "studentguiden",
+    title: "Studentguiden",
+    featured: true,
+    featuredLabel: "Nyeste prosjekt",
+    cardText: "En app som viser studenter hva de har krav på, hvem som gir det og hvordan de får det.",
+    cardRole: "Medgründer med ansvar for produkt, design og innhold.",
+    links: [],
+    linksNote: "Appen er i testing på iOS og Android, og er ikke lansert ennå.",
+    hero: {
+      kind: "figure",
+      images: [
+        {
+          src: sgHjem,
+          alt: "Skjermbilde av første skjerm i Studentguiden. Øverst står det hvor mange goder som er i bruk og hva de er verdt. Under ligger «Ukens gode», et blått kort om halv pris på Flytoget, med knappene «Ikke nå», «Har allerede» og «Legg til».",
+          width: 600,
+          height: 1305,
+          phone: true,
+        },
+        {
+          src: sgSveip,
+          alt: "Skjermbilde av sveipebunken i Studentguiden. Ett kort fyller skjermen: Trening hos SiO Athletica, 5 868 kroner spart i året, med en kort forklaring på hvordan du gjør det.",
+          width: 600,
+          height: 1305,
+          phone: true,
+        },
+      ],
+      caption: "Første skjerm med «Ukens gode», og bunken du sveiper gjennom når du starter.",
+    },
+    sections: [
+      {
+        heading: "Kort fortalt",
+        blocks: [
+          p(
+            "Studenter har krav på mer enn de fleste vet om: stipend, billigere trening og reise, gratis programvare, helsetilbud og rabatter. Informasjonen ligger spredt hos Lånekassen, samskipnaden, lærestedet og kommunen. Studentguiden samler den i én app. Den har nesten 800 goder og dekker alle de 48 universitetene og høyskolene i lista vår, på alle studiestedene. Appen er laget i Pluzz AS.",
+          ),
+        ],
+      },
+      {
+        heading: "Min rolle",
+        blocks: [
+          p(
+            "Jeg har ansvaret for produkt, design og innhold, og for helheten i appen på iOS og Android. Koden skrives i stor grad med KI-verktøy. Jeg bestemmer hva som skal bygges, tar designvalgene, tester og kvalitetssikrer.",
+          ),
+        ],
+      },
+      {
+        heading: "Problemet",
+        blocks: [
+          p(
+            "For å finne et gode må du vite at det finnes. Da hjelper det lite med et godt søk. Appen måtte derfor vise fram det som gjelder deg, uten at du trenger å lete eller skrive noe inn.",
+          ),
+          p(
+            "Den må også være til å stole på. Et feil beløp fra Lånekassen er verre enn ingen informasjon.",
+          ),
+        ],
+      },
+      {
+        heading: "Prosessen",
+        blocks: [
+          {
+            kind: "list",
+            intro: "Valgene som former appen:",
+            items: [
+              {
+                label: "Sveip i stedet for søk:",
+                text: "du velger lærested, svarer på et par spørsmål og får ett gode om gangen, med de mest verdifulle først.",
+              },
+              {
+                label: "Noe nytt hver uke:",
+                text: "første skjerm følger kalenderen, med ett gode som passer uka og fristene som nærmer seg.",
+              },
+              {
+                label: "Ingen innlogging:",
+                text: "svarene dine lagres bare på telefonen.",
+              },
+              {
+                label: "Kilde på alt:",
+                text: "hvert gode har lenke til kilden og datoen det sist ble sjekket. Et skript går gjennom kildene og sier fra når et tall ikke står der lenger.",
+              },
+            ],
+          },
+          p(
+            "I desember 2026 prøvde den første studenten utenfor prosjektet appen på egen hånd. Hun fant ikke skolen sin, fordi hun skrev «skolen» der navnet har «skulen». Hun forsto ikke rekkefølgen på logoene øverst på siden med hennes egne goder, og var redd for at et gode ble likt og aldri sett igjen. Hun ville også legge inn egne frister, som husleia, og gjøre appen mer til sin egen.",
+            "Første brukertest.",
+          ),
+          p(
+            "Søket tåler nå skrivefeil og ulike skrivemåter. Logoene ble byttet ut med kategorier du kan trykke deg inn på. Du kan feste de viktigste godene øverst, og appen har fått en kalender der egne frister står sammen med fristene for godene.",
+            "Det vi endret.",
+          ),
+          {
+            kind: "figure",
+            images: [
+              {
+                src: sgMineFor,
+                alt: "Skjermbilde av siden «Godene dine» før brukertesten. Øverst ligger et lilla kort med en rad av ikoner og logoer uten navn, blant annet Spotify og Ruter.",
+                width: 600,
+                height: 1305,
+                phone: true,
+              },
+              {
+                src: sgMineEtter,
+                alt: "Skjermbilde av den samme siden etter brukertesten, nå kalt «Mine». Det lilla kortet er lavere og viser kategoriene Trening og Reise med navn og antall, og en bryter øverst skiller goder fra tilbud.",
+                width: 600,
+                height: 1305,
+                phone: true,
+              },
+            ],
+            caption: "Før og etter brukertesten: fra en rad med logoer til kategorier med navn og antall.",
+          },
+        ],
+      },
+      {
+        heading: "Hva jeg lærte",
+        blocks: [
+          p(
+            "At én test med én student ga mer enn mange runder på egen hånd. Flere av de største endringene i appen kom fra den ene samtalen. Én bruker er likevel bare én bruker, så neste steg er å teste med flere, fra ulike studiesteder.",
           ),
         ],
       },

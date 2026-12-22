@@ -43,7 +43,7 @@ function CaseCard({ item }: { item: CaseStudy }) {
       )}
       <div className={`flex flex-1 flex-col p-6 ${featured ? "md:p-10" : ""}`}>
         {featured && (
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-brand">Hovedcase</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-brand">{item.featuredLabel}</p>
         )}
         <h3 className={`font-semibold tracking-tight text-ink ${featured ? "text-3xl" : "text-xl"}`}>
           <a

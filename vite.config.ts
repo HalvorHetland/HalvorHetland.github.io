@@ -30,6 +30,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         guidacle: path.resolve(__dirname, 'prosjekter/guidacle/index.html'),
+        studentguiden: path.resolve(__dirname, 'prosjekter/studentguiden/index.html'),
         masteroppgave: path.resolve(__dirname, 'prosjekter/masteroppgave/index.html'),
         sustainedByVoices: path.resolve(__dirname, 'prosjekter/sustained-by-voices/index.html'),
         consultantServices: path.resolve(__dirname, 'prosjekter/consultant-services/index.html'),
